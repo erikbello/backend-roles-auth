@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuarios</title>
+    
+    <!-- ENLACE BOOTSTRAP CORRECTO -->
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet">
+    
+    <style>
+        /* Tu diseño personalizado con toques pro */
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            min-height: 100vh; 
+            margin: 0;
+            background: linear-gradient(135deg, #64a0ee 0%, #3a7bd5 100%); 
+        }
+
+        .card { 
+            background: #144688 !important; /* Azul de tu guía */
+            padding: 40px; 
+            border-radius: 15px; 
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3); 
+            width: 350px; 
+            color: white;
+            border: none;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        h2 { text-align: center; margin-bottom: 25px; font-weight: 600; }
+
+        /* Estilo para los inputs de Bootstrap dentro de tu card */
+        .form-control, .form-select {
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        /* EFECTO HOVER ORIGINAL PARA EL BOTÓN */
+        .btn-custom { 
+            background-color: #033761; 
+            color: white; 
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover { 
+            background-color: #05599d; /* Color más claro al pasar el mouse */
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            transform: scale(1.03); /* Se agranda un poquito */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Crear Cuenta</h2>
+        <form id="formRegistro">
+            <!-- Usamos clases de Bootstrap (form-control) para que se vean bien -->
+            <input type="text" id="nombre" class="form-control" placeholder="Nombre completo" required>
+            <input type="email" id="email" class="form-control" placeholder="Correo electrónico" required>
+            <input type="password" id="password" class="form-control" placeholder="Contraseña" required>
+            
+            <label class="small mb-1">Selecciona tu Rol:</label>
+            <select id="rol_id" class="form-select">
+                <option value="2">Usuario Estándar</option>
+                <option value="1">Administrador</option>
+            </select>
+
+            <!-- Botón con clase personalizada para el efecto hover -->
+            <button type="submit" class="btn btn-custom w-100 mt-4 shadow">Registrar Ahora</button>
+        </form>
+        <p id="mensaje" class="mt-3 text-center"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
